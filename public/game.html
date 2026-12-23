@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css">
+    <title>Kingdomino</title>
+</head>
+<body>
+    <div id="container">
+        <div id="left">
+            <div id="topBar">
+                <div id="nextTile"></div>
+                <img src="Images/rotate.png" alt="rotate" class="icon" onclick="rotate()">
+                <img src="Images/move.png" alt="move" class="icon" onclick="toggleMove()">
+                <img src="Images/discard.png" alt="discard" class="icon" onclick="discard()">
+                <div id="confirmDiscard">
+                    <p>Are you sure you want to discard this tile?</p>
+                    <div id="discardButtons">
+                        <button id="yesDiscard" class="discardbutton" onclick="discard(); yesDiscard()">Yes</button>
+                        <button id="noDiscard" class="discardbutton" onclick="discard()">No</button>
+                    </div>
+                </div>
+            </div>
+            <div id="kingdomContainer">
+                <div id="kingdom">
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                    <div class="place"></div>
+                </div>
+                <div id="bottom">
+                    <button id="stopMove" onclick="stopMove()">Done</button>
+                    <div id="second">
+                        <p id="cantMove">You cant move anything</p>
+                        <button id="endMove" onclick="stopMove()">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="right">
+            <div id="top">
+                <h2 id="smallText" style="margin-top: 0;">Waiting for other players...</h2>
+                <div id="endButtons">
+                    <button id="playAgainButton" class="button" onclick="playAgain()" style="display: none;">Play again</button>
+                    <button id="lobbyButton" class="button" onclick="backToLobby()" style="display: none;">Back to lobby</button>
+                </div>
+            </div>
+            <div id="tiles">
+                <div class="set">
+                    <div class="tile"></div>
+                    <div class="tile"></div>
+                    <div class="tile"></div>
+                    <div class="tile"></div>
+                </div>
+                <div class="set">
+                    <div class="tile"></div>
+                    <div class="tile"></div>
+                    <div class="tile"></div>
+                    <div class="tile"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

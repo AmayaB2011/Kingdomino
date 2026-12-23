@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+}
+
+* {
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#waitingForPlayers {
+    display: none;
+    align-items: center;
+    flex-direction: column;
+}
+
+#host {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#join {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#waiting {
+    display: none;
+}
+
+#error {
+    color: #b51b1b;
+}
+
+#players li {
+    text-transform: capitalize;
+}
+
+button {
+    color: #FFF;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 0;
+    border: 3px solid;
+    border-top-color: #83A77C;
+    border-left-color: #83A77C;
+    border-bottom-color: #355B42;
+    border-right-color: #355B42;
+    background-color: #54845C;
+}
+button:active {
+    transform: translateY(3px);
+}
+button:hover {
+    filter: brightness(1.1);
+}
+
+#colourOptions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 5px;
+}
+
+#colours {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 30%;
+}
+
+.colour {
+    width: 40px;
+    aspect-ratio: 1;
+}
+
+.colour {
+    box-sizing: border-box;
+    border: 3px solid transparent;
+    cursor: pointer;
+}
+
+#colourPrompt {
+    text-align: center;
+}
+
+.colour.selected {
+    border-color: #ffffff;
+}
+
+.colour.taken {
+    filter: brightness(50%);
+    cursor: not-allowed;
+}

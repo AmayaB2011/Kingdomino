@@ -1,0 +1,266 @@
+* {
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body.dragging, body.dragging * {
+    cursor: all-scroll !important;
+}
+
+#kingdomContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: translate(4vw, 7.5vh);
+}
+
+#kingdom {
+    border: 2px dashed #737373;
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+}
+
+#left, #right {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    container-type: size;
+}
+
+#top {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: 100%;
+    text-align: center;
+}
+
+#container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+#tiles {
+    display: flex;
+    flex-direction: row;
+}
+
+.set {
+    display: flex;
+    flex-direction: column;
+}
+
+.tile {
+    width: max(12vw, 12vw);
+    aspect-ratio: 2 / 1;
+    margin: 8px;
+    display: flex;
+    border: 5px solid #FFF;
+}
+
+.place {
+    box-sizing: border-box;
+    position: relative;
+}
+
+.place::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-left: var(--after-border-left, none);
+    border-right: var(--after-border-right, none);
+    border-top: var(--after-border-top, none);
+    border-bottom: var(--after-border-bottom, none);
+}
+
+img {
+    image-rendering: pixelated;
+    -webkit-user-drag: none;
+}
+
+.tile img, #nextTile img {
+    width: 50%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.place img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#nextTile {
+    border: 2px dashed #737373;
+    transform-origin: center;
+    display: flex;
+    aspect-ratio: 2 / 1;
+}
+
+#topBar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+}
+
+.icon {
+    width: 50px;
+    height: 50px;
+    z-index: 10;
+}
+
+#confirmDiscard {
+    color: #737373;
+    font-size: 20px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+#discardButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.discardbutton, #stopMove, #endMove, .button {
+    color: #FFF !important;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 0;
+    border: 3px solid;
+    border-top-color: var(--light);
+    border-left-color: var(--light);
+    border-bottom-color: var(--dark);
+    border-right-color: var(--dark);
+    background-color: var(--background);
+}
+
+#noDiscard {
+    --light: #C87878;
+    --dark: #803F46;
+    --background: #A95757;
+}
+#yesDiscard, .button, #stopMove, #endMove {
+    --light: #83A77C;
+    --dark: #355B42;
+    --background: #54845C;
+}
+
+.discardbutton:active, .icon:active, #stopMove:active, #endMove:active, .button:active {
+    transform: translateY(3px);
+}
+.discardbutton:hover, #stopMove:hover, #endMove:hover, .button:hover {
+    filter: brightness(1.1);
+}
+
+#bottom {
+    align-self: flex-start;
+    margin-top: 6px;
+    display: flex;
+    gap: 10px;
+    height: 23px;
+}
+
+#stopMove {
+    order: 1;
+    display: none;
+    flex-shrink: 0;
+}
+
+#second {
+    display: none;
+    gap: 10px;
+    order: 2;
+}
+
+#confirmDiscard p {
+    margin: 0;
+    width: max-content;
+    max-width: 260px;
+}
+
+#cantMove {
+    color: #737373;
+    font-size: 20px;
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    #kingdomContainer {
+        transform: translate(0vw, 7vh);
+    }
+
+    #container {
+        flex-direction: column;
+    }
+
+    #left, #right {
+        flex: 1;
+        width: 100%;
+    }
+
+    .tile {
+        width: clamp(40px, 6vw, 100px);
+        aspect-ratio: 1 / 2;
+        margin: 4px;
+    }
+
+    #tiles, .tile, #topBar, #nextTile {
+        flex-direction: column;
+    }
+
+    .set {
+        flex-direction: row;
+    }
+
+    .tile img, #nextTile img {
+        width: 100%;
+        height: 50%;
+        object-fit: fill;
+    }
+
+    #confirmDiscard {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        width: 100px;
+    }
+
+    #discardButtons {
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    #confirmDiscard p {
+        width: auto;
+        max-width: none;
+    }
+}

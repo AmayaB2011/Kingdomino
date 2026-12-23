@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Kingdomino | Loby</title>
+</head>
+<body>
+    <div id="container">
+        <h1>Kingdomino Loby</h1>
+        <div id="buttonContainer">
+            <button id="hostButton" onclick="hostButton()">Host Game</button>
+            <button id="joinButton" onclick="joinButton()">Join Game</button>
+        </div>
+        <div id="join">
+            <input type="text" placeholder="Name" id="joinNameInput" autocomplete="off">
+            <input type="text" placeholder="Host's Name" id="gameCode" autocomplete="off">
+            <button id="joinGame" onclick="joinGame()">Join</button>
+            <p id="waiting">Waiting for host to start the game...</p>
+        </div>
+        <div id="host">
+            <input type="text" placeholder="Name" id="hostNameInput" autocomplete="off">
+            <button id="hostGame" onclick="hostGame()" style="margin-top: 10px;">Start Game</button>
+            <div id="hostContainer">
+                <div id="waitingForPlayers">
+                    <h3 style="margin: 0;" id="text">Tell players to join using your name</h3>
+                    <h5 style="margin-bottom: 0;">Players:</h5>
+                    <ul id="players" style="margin: 0;"></ul>
+                    <button onclick="startGame()" style="margin-top: 10px; display: none;" id="startButton">Start Game</button>
+                </div>
+            </div>
+        </div>
+        <div id="colours">
+            <p id="colourPrompt">Pick your colour</p>
+            <div id="colourOptions">
+                <div class="colour" data-colour="#b5536a" style="background-color: #b5536a;"></div>
+                <div class="colour" data-colour="#ebaf32" style="background-color: #ebaf32;"></div>
+                <div class="colour" data-colour="#5aa33f" style="background-color: #5aa33f;"></div>
+                <div class="colour" data-colour="#298dbb" style="background-color: #298dbb;"></div>
+            </div>
+            <button id="confirmColourButton" onclick="confirmColour()" style="margin-top: 10px;" disabled>Confirm</button>
+        </div>
+        <p id="error">ㅤ</p>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
