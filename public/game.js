@@ -73,8 +73,12 @@ socket.on('restart', () => location.reload());
 socket.on('gameClosed', () => endGame('This game is no longer running'));
 socket.on('startTurn', index => startTurn(index));
 
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && socket.connected) resync();
+});
+
 socket.on('connect', () => {
-    if (connectedBefore && !socket.recovered && !isHost) location.reload();
+    if (connectedBefore) resync();
     connectedBefore = true;
 });
 
@@ -151,9 +155,13 @@ socket.on('newRound', ({set, next, order: newOrder}) => {
 });
 
 socket.on('restore', ({sets, turn, currentPlayer: choosing, kingdom}) => {
+    document.getElementById('nextTile').replaceChildren();
+    closeDiscard();
+    myTurn = false;
     let me = thisPlayer.name.toLowerCase();
     tileSets = sets.map(set => set.tiles);
     sets.forEach((set, setIndex) => {
+        document.getElementById('tiles').children[setIndex].style.visibility = set.tiles.length ? '' : 'hidden';
         [...document.getElementById('tiles').children[setIndex].children].forEach((element, i) => {
             let owner = players.find(p => p.name.toLowerCase() === set.owners[i]);
             element.replaceChildren();
@@ -161,7 +169,8 @@ socket.on('restore', ({sets, turn, currentPlayer: choosing, kingdom}) => {
             if (set.visible[i]) showTile(element, set.tiles[i], set.srcs[i]);
         });
     });
-    if (kingdom) restoreKingdom(kingdom);
+    if (document.querySelector('#kingdom .place img:not(.castle)')) saveKingdom();
+    else if (kingdom) restoreKingdom(kingdom);
 
     let text = document.getElementById('smallText');
     let capital = word => word.charAt(0).toUpperCase() + word.slice(1);
@@ -202,6 +211,10 @@ socket.on('gameOver', scores => {
     showButton('lobbyButton');
     if (isHost) showButton('playAgainButton');
 });
+
+function resync() {
+    socket.emit('resync', [roomID, sessionStorage.getItem('myId')]);
+}
 
 function showTile(element, tile, src) {
     [tile.left, tile.right].forEach((side, i) => {

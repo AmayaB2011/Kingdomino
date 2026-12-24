@@ -414,6 +414,19 @@ io.on("connection", socket => {
         delete storedTiles[room.hostId];
         io.socketsLeave(room.host);
     }
+
+    socket.on('resync', ([roomID, playerId]) => {
+        let gameRoom = rooms.find(r => r.hostId === roomID);
+        let player = gameRoom?.players.find(p => p.id === playerId);
+        if (!player) return socket.emit('gameClosed');
+        if (!gameRoom.joined?.has(playerId)) return socket.emit('restart');
+
+        socket.data.playerId = playerId;
+        socket.data.gameRoomId = roomID;
+        socket.join(roomID);
+        socket.emit('restore', snapshot(gameRoom, player.name));
+        if (gameRoom.over) socket.emit('gameOver', finalScores(gameRoom));
+    });
 });
 
 const PORT = process.env.PORT || 3000;
